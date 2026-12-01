@@ -19,21 +19,23 @@ import Checkout from "./Componant/Checkout.jsx";
 import MyProfile from "./Componant/MyProfile.jsx";
 import ScrollToTop from "./Componant/ScrollToTop.jsx";
 
-// New Subcategory Component
 import SubcategoryProducts from "./Componant/SubcategoryProducts.jsx";
 
 function App() {
   return (
     <BrowserRouter>
 
-      {/* Smooth Scroll on Page Change */}
       <ScrollToTop />
 
       <Navbar />
 
       <Routes>
 
-        <Route path="/" element={<ProductList />} />
+        {/* Default Home Page */}
+        <Route path="/" element={<Home />} />
+
+        {/* Plant List Page */}
+        <Route path="/plants" element={<ProductList />} />
 
         <Route path="/seeds" element={<SeedList />} />
 
@@ -43,6 +45,7 @@ function App() {
 
         <Route path="/register" element={<Register />} />
 
+        {/* Old Home URL - Keep Working */}
         <Route path="/home" element={<Home />} />
 
         <Route path="/payPage" element={<PayNow />} />
@@ -55,10 +58,8 @@ function App() {
 
         <Route path="/checkout" element={<Checkout />} />
 
-        {/* My Profile Page */}
         <Route path="/profile" element={<MyProfile />} />
 
-        {/* Subcategory Products Page */}
         <Route path="/subcategory" element={<SubcategoryProducts />} />
 
       </Routes>

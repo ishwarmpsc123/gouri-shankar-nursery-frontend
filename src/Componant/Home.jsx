@@ -1,6 +1,7 @@
 
-import Video from "../assets/video.mp4";import Navbar from "./Navbar.jsx"
+import Video from "../assets/video.mp4";
 import { Link } from "react-router-dom";
+
 import Home1 from "../HomeFonction/Home1.jsx";
 import Home2 from "../HomeFonction/Home2.jsx";
 import Home3 from "../HomeFonction/Home3.jsx";
@@ -9,12 +10,8 @@ import FarmToHome from "../HomeFonction/FarmToHome.jsx";
 import CustomerReviews from "../HomeFonction/CustomerReviews.jsx";
 
 function Home() {
-
   return (
     <div className="w-full min-h-screen m-0 p-0 bg-gradient-to-r from-[#16094A] via-[#351052] to-[#65102F]">
-
-      {/* Navbar */}
-     
 
       {/* Hero Section */}
       <section className="relative w-full h-[350px] md:h-[500px] overflow-hidden m-0 p-0">
@@ -54,7 +51,7 @@ function Home() {
             <div className="flex gap-4 mt-10 flex-wrap">
 
               <Link
-                to="/"
+                to="/plants"
                 className="bg-white text-green-900 font-bold px-10 py-4 rounded-md hover:bg-green-600 hover:text-white transition"
               >
                 Shop Plants

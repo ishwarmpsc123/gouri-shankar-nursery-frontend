@@ -80,12 +80,11 @@ function Home1() {
         </div>
       </div>
 
-
       {/* 7 Category Circles */}
       <div className="w-[1170px] h-[10px] bg-[#F8F7F1] mx-auto mt-2 flex items-start justify-evenly py-4">
 
         {/* Plants */}
-        <Link to="/" className="flex flex-col items-center gap-3 group">
+        <Link to="/plants" className="flex flex-col items-center gap-3 group">
           <div className="w-[130px] h-[130px] rounded-full overflow-hidden shadow-lg shadow-[#DCE8D9] transition duration-500 group-hover:scale-110">
             <img src={plant1} alt="Plants" className="w-full h-full object-cover rounded-full" />
           </div>

@@ -15,7 +15,7 @@ function Footer() {
           {/* Brand Section */}
           <div>
 
-            <Link to="/home">
+            <Link to="/">
               <img
                 src={Logo}
                 alt="Gouri Shankar Nursery"
@@ -39,7 +39,6 @@ function Footer() {
 
           </div>
 
-
           {/* Quick Links */}
           <div>
 
@@ -49,12 +48,11 @@ function Footer() {
 
             <ul className="space-y-4 text-[#526457]">
 
-              {/* Home + Pest Control Side by Side */}
               <li>
                 <div className="flex items-center gap-5 flex-wrap">
 
                   <Link
-                    to="/home"
+                    to="/"
                     className="flex items-center gap-2 hover:text-[#286344] transition duration-300"
                   >
                     <ArrowUpRight size={16} />
@@ -72,9 +70,10 @@ function Footer() {
                 </div>
               </li>
 
+              {/* Plants */}
               <li>
                 <Link
-                  to="/"
+                  to="/plants"
                   className="flex items-center gap-2 hover:text-[#286344] transition duration-300"
                 >
                   <ArrowUpRight size={16} />
@@ -126,7 +125,6 @@ function Footer() {
 
           </div>
 
-
           {/* Shop Categories */}
           <div>
 
@@ -164,7 +162,6 @@ function Footer() {
 
           </div>
 
-
           {/* About Section */}
           <div>
 
@@ -179,7 +176,7 @@ function Footer() {
 
             {/* Explore Plants Button */}
             <Link
-              to="/"
+              to="/plants"
               className="flex items-center justify-center gap-2
               bg-[#286344] hover:bg-[#1F4D35]
               text-white font-bold px-6 py-3 rounded-xl
@@ -189,7 +186,6 @@ function Footer() {
               Explore Plants
               <ArrowUpRight size={20} />
             </Link>
-
 
             {/* Login Button */}
             <Link
@@ -208,7 +204,6 @@ function Footer() {
           </div>
 
         </div>
-
 
         {/* Bottom Footer */}
         <div className="border-t border-[#DCE8D9] mt-12 pt-6">

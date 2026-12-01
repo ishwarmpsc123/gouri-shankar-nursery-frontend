@@ -17,7 +17,6 @@ import CommonPopup from "./CommonPopup.jsx";
 
 function Navbar() {
   const [search, setSearch] = useState("");
-
   const [isLoggedIn, setIsLoggedIn] = useState(
     !!localStorage.getItem("token")
   );
@@ -26,14 +25,11 @@ function Navbar() {
   const [showLoginMessage, setShowLoginMessage] = useState(false);
   const [activeCategory, setActiveCategory] = useState(null);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-
-  // Scroll Navbar State
   const [showNavbar, setShowNavbar] = useState(true);
 
   const navigate = useNavigate();
   const accountRef = useRef(null);
 
-  // Product Type Mapping
   const productTypeMap = {
     Plants: "plant",
     Seeds: "seed",
@@ -47,7 +43,6 @@ function Navbar() {
     "Corporate Gifting": "plant"
   };
 
-  // Categories and Subcategories
   const categories = [
     {
       name: "Gardening",
@@ -154,10 +149,8 @@ function Navbar() {
       if (currentScrollY <= 10) {
         setShowNavbar(true);
       } else if (currentScrollY > lastScrollY) {
-        // खाली Scroll केल्यावर Navbar Hide
         setShowNavbar(false);
       } else if (currentScrollY < lastScrollY) {
-        // वर Scroll केल्यावर Navbar Show
         setShowNavbar(true);
       }
 
@@ -280,8 +273,6 @@ function Navbar() {
   function renderSubcategories(category) {
     return (
       <div>
-
-        {/* Dropdown Heading */}
         <div className="flex items-center gap-2 mb-5">
           <Leaf className="text-[#286344]" size={24} />
 
@@ -290,9 +281,7 @@ function Navbar() {
           </h2>
         </div>
 
-        {/* Subcategories */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
-
           {category.items.map((item) => (
             <button
               key={item}
@@ -314,16 +303,13 @@ function Navbar() {
               </span>
             </button>
           ))}
-
         </div>
 
-        {/* Dropdown Footer */}
         <div className="mt-5 pt-4 border-t border-[#DCE8D9]">
           <p className="text-sm text-[#718477]">
             Explore our {category.name} collection
           </p>
         </div>
-
       </div>
     );
   }
@@ -334,13 +320,12 @@ function Navbar() {
       transition-transform duration-300 ease-in-out
       ${showNavbar ? "translate-y-0" : "-translate-y-full"}`}
     >
-
       {/* Main Navbar */}
       <div className="flex flex-wrap items-center justify-between px-3 sm:px-5 md:px-10 py-2 gap-3 md:gap-6">
 
-        {/* Logo */}
+        {/* Logo - Home Page */}
         <Link
-          to="/home"
+          to="/"
           className="flex items-center gap-1 sm:gap-2 shrink-0"
         >
           <img
@@ -384,7 +369,6 @@ function Navbar() {
         {/* User Icon + Account */}
         <div className="flex items-center gap-2 sm:gap-4 md:gap-7 shrink-0">
 
-          {/* User Profile Icon */}
           <button
             type="button"
             onClick={handleUserIconClick}
@@ -396,7 +380,6 @@ function Navbar() {
 
           {/* Account Dropdown */}
           <div className="relative" ref={accountRef}>
-
             <button
               type="button"
               onClick={() => setShowAccount(!showAccount)}
@@ -433,11 +416,8 @@ function Navbar() {
 
               </div>
             )}
-
           </div>
-
         </div>
-
       </div>
 
       {/* Categories + Mega Dropdown Wrapper */}
@@ -448,12 +428,9 @@ function Navbar() {
 
         {/* Desktop Categories Navbar */}
         <nav className="hidden md:block px-4 lg:px-8 py-3 bg-white border-t border-[#E8EDE5]">
-
           <div className="flex items-center justify-between gap-3 lg:gap-5">
-
             {categories.map((category) => (
               <div key={category.name}>
-
                 <button
                   type="button"
                   onClick={() => handleCategoryClick(category.name)}
@@ -473,19 +450,14 @@ function Navbar() {
                         : ""
                     }`}
                   />
-
                 </button>
-
               </div>
             ))}
-
           </div>
-
         </nav>
 
         {/* Mobile Categories Header */}
         <div className="md:hidden bg-white border-t border-[#E8EDE5]">
-
           <button
             type="button"
             onClick={() => {
@@ -500,7 +472,6 @@ function Navbar() {
               ) : (
                 <Menu size={20} />
               )}
-
               Categories
             </span>
 
@@ -515,9 +486,7 @@ function Navbar() {
           {/* Mobile Category List */}
           {showMobileMenu && (
             <div className="bg-[#FAFCF7] border-t border-[#E8EDE5] p-3">
-
               <div className="grid grid-cols-2 gap-2">
-
                 {categories.map((category) => (
                   <button
                     key={category.name}
@@ -541,13 +510,11 @@ function Navbar() {
                     />
                   </button>
                 ))}
-
               </div>
 
               {/* Mobile Subcategory Dropdown */}
               {activeCategory && (
                 <div className="mt-3 p-4 bg-white rounded-xl border border-[#DCE8D9] shadow-sm">
-
                   {categories
                     .filter((category) => category.name === activeCategory)
                     .map((category) => (
@@ -555,19 +522,15 @@ function Navbar() {
                         {renderSubcategories(category)}
                       </div>
                     ))}
-
                 </div>
               )}
-
             </div>
           )}
-
         </div>
 
         {/* Desktop Mega Dropdown */}
         {activeCategory && (
           <div className="hidden md:block absolute top-full left-0 w-full bg-[#FAFCF7] shadow-2xl border-t-2 border-[#C8D8C5] z-[100] p-6 lg:p-8">
-
             {categories
               .filter((category) => category.name === activeCategory)
               .map((category) => (
@@ -575,10 +538,8 @@ function Navbar() {
                   {renderSubcategories(category)}
                 </div>
               ))}
-
           </div>
         )}
-
       </div>
 
       {/* Reusable Login Popup */}
@@ -591,7 +552,6 @@ function Navbar() {
           onClose={() => setShowLoginMessage(false)}
         />
       )}
-
     </header>
   );
 }
