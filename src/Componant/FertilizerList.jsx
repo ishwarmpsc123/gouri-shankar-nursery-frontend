@@ -3,6 +3,7 @@ import { useLocation, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import ProductForm from "./ProductForm.jsx";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 function FertilizerList() {
 
@@ -15,7 +16,7 @@ function FertilizerList() {
   const [fertilizerList, setFertilizerList] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8062/product/fertilizer/all")
+    axios.get(`${PRODUCT_API}/product/fertilizer/all`)
       .then((response) => {
         setFertilizerList(response.data);
       })

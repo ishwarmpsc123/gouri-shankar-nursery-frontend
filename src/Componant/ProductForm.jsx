@@ -1,6 +1,6 @@
-
 import axios from "axios";
 import { useState } from "react";
+import { PRODUCT_API } from "../api.js";
 
 function ProductForm({ setShowForm, addProduct, type }) {
   const [name, setName] = useState("");
@@ -17,7 +17,6 @@ function ProductForm({ setShowForm, addProduct, type }) {
   const [showCategory, setShowCategory] = useState(false);
   const [activeCategory, setActiveCategory] = useState("");
 
-  // Product Type options
   const productTypes = [
     { label: "Plants", value: "plant" },
     { label: "Seeds", value: "seed" },
@@ -27,7 +26,6 @@ function ProductForm({ setShowForm, addProduct, type }) {
     { label: "Pest Control", value: "pestControl" }
   ];
 
-  // Main Categories and Subcategories
   const categoryOptions = {
     Plants: [
       "Indoor Plants",
@@ -143,8 +141,8 @@ function ProductForm({ setShowForm, addProduct, type }) {
 
     const apiUrl =
       product === "seed"
-        ? "http://localhost:8062/seeds/add"
-        : "http://localhost:8062/product/addProduct";
+        ? `${PRODUCT_API}/seeds/add`
+        : `${PRODUCT_API}/product/addProduct`;
 
     try {
       const response = await axios.post(apiUrl, newProduct);
@@ -152,7 +150,6 @@ function ProductForm({ setShowForm, addProduct, type }) {
       console.log("Saved Successfully:", response.data);
       console.log("Submitted Data:", newProduct);
 
-      // Add submitted product to Product List
       addProduct(newProduct);
 
       resetForm();

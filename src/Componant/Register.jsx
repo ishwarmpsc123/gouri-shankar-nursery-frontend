@@ -2,6 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { AUTH_API } from "../api.js";
 
 import {
   User,
@@ -14,7 +15,6 @@ import {
 } from "lucide-react";
 
 function Register() {
-
   const navigate = useNavigate();
 
   const [user, setUser] = useState({
@@ -48,7 +48,7 @@ function Register() {
       };
 
       const response = await axios.post(
-        "http://localhost:8063/auth/signup",
+        `${AUTH_API}/auth/signup`,
         newUser
       );
 
@@ -59,7 +59,6 @@ function Register() {
       navigate("/login");
 
     } catch (error) {
-
       console.log("Registration Error:", error);
       console.log("Status:", error.response?.status);
       console.log("Response:", error.response?.data);
@@ -77,7 +76,6 @@ function Register() {
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-gray-100 px-4 py-10">
 
-      {/* Page Back Arrow */}
       <button
         type="button"
         onClick={() => navigate("/login")}
@@ -87,12 +85,9 @@ function Register() {
         <span className="font-medium">Back to Login</span>
       </button>
 
-      {/* Register Card */}
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
 
-        {/* Heading */}
         <div className="mb-7 text-center">
-
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100">
             <User size={30} className="text-purple-700" />
           </div>
@@ -104,21 +99,16 @@ function Register() {
           <p className="mt-2 text-gray-500">
             Join Gouri Shankar Nursery Today
           </p>
-
         </div>
 
-        {/* Register Form */}
         <form onSubmit={handleRegister}>
 
-          {/* Name */}
           <div className="mb-5">
-
             <label className="mb-2 block font-semibold text-gray-700">
               Full Name
             </label>
 
             <div className="flex items-center rounded-lg border border-gray-300 px-3 focus-within:border-purple-600">
-
               <User size={20} className="text-gray-400" />
 
               <input
@@ -130,19 +120,15 @@ function Register() {
                 required
                 className="w-full p-3 outline-none"
               />
-
             </div>
           </div>
 
-          {/* Email */}
           <div className="mb-5">
-
             <label className="mb-2 block font-semibold text-gray-700">
               Email Address
             </label>
 
             <div className="flex items-center rounded-lg border border-gray-300 px-3 focus-within:border-purple-600">
-
               <Mail size={20} className="text-gray-400" />
 
               <input
@@ -154,19 +140,15 @@ function Register() {
                 required
                 className="w-full p-3 outline-none"
               />
-
             </div>
           </div>
 
-          {/* Password */}
           <div className="mb-5">
-
             <label className="mb-2 block font-semibold text-gray-700">
               Password
             </label>
 
             <div className="flex items-center rounded-lg border border-gray-300 px-3 focus-within:border-purple-600">
-
               <LockKeyhole size={20} className="text-gray-400" />
 
               <input
@@ -190,19 +172,15 @@ function Register() {
                   <Eye size={20} />
                 )}
               </button>
-
             </div>
           </div>
 
-          {/* Address */}
           <div className="mb-6">
-
             <label className="mb-2 block font-semibold text-gray-700">
               Address
             </label>
 
             <div className="flex items-center rounded-lg border border-gray-300 px-3 focus-within:border-purple-600">
-
               <MapPin size={20} className="text-gray-400" />
 
               <input
@@ -214,11 +192,9 @@ function Register() {
                 required
                 className="w-full p-3 outline-none"
               />
-
             </div>
           </div>
 
-          {/* Register Button */}
           <button
             type="submit"
             disabled={loading}
@@ -229,9 +205,7 @@ function Register() {
 
         </form>
 
-        {/* Login Link */}
         <div className="mt-6 text-center">
-
           <p className="text-gray-600">
             Already have an account?
 
@@ -242,19 +216,15 @@ function Register() {
               Login Now
             </Link>
           </p>
-
         </div>
 
-        {/* Home Link */}
         <div className="mt-4 text-center">
-
           <Link
             to="/home"
             className="text-sm text-gray-500 hover:text-purple-700"
           >
             Back to Home
           </Link>
-
         </div>
 
       </div>

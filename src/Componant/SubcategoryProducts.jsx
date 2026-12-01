@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 function SubcategoryProducts() {
 
@@ -29,7 +30,7 @@ function SubcategoryProducts() {
       dcategory
     });
 
-    axios.get("http://localhost:8062/product/filter", {
+    axios.get(`${PRODUCT_API}/product/filter`, {
       params: {
         product: product,
         dcategory: dcategory
@@ -64,7 +65,6 @@ function SubcategoryProducts() {
 
     <div className="min-h-screen bg-[#F8F7F1] py-10">
 
-      {/* Heading */}
       <div className="text-center mb-10 px-4">
 
         <p className="text-sm font-semibold uppercase tracking-[3px] text-[#548B57] mb-2">
@@ -83,21 +83,18 @@ function SubcategoryProducts() {
 
       </div>
 
-      {/* Loading */}
       {loading && (
         <p className="text-[#286344] text-center text-xl font-semibold">
           Loading Products...
         </p>
       )}
 
-      {/* Error */}
       {!loading && error && (
         <p className="text-red-600 text-center text-xl">
           {error}
         </p>
       )}
 
-      {/* Product Cards */}
       {!loading && !error && (
 
         <div className="
@@ -135,7 +132,6 @@ function SubcategoryProducts() {
                   "
                 >
 
-                  {/* Image */}
                   <div className="w-full h-64 overflow-hidden relative bg-[#F1F4ED]">
 
                     <img
@@ -161,7 +157,6 @@ function SubcategoryProducts() {
 
                   </div>
 
-                  {/* Content */}
                   <div className="p-4 flex flex-col flex-1">
 
                     <h2 className="text-xl font-semibold mt-2 text-gray-800">
@@ -172,7 +167,6 @@ function SubcategoryProducts() {
                       {item.tipInfo}
                     </p>
 
-                    {/* Price + Buy */}
                     <div className="flex items-center justify-between mt-auto pt-5">
 
                       <p className="text-xl font-bold text-[#286344]">

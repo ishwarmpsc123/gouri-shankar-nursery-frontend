@@ -1,6 +1,8 @@
 
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { AUTH_API } from "../api.js";
+
 import {
   UserCircle,
   Mail,
@@ -12,10 +14,10 @@ import {
   X,
   ArrowLeft
 } from "lucide-react";
+
 import { useNavigate } from "react-router-dom";
 
 function MyProfile() {
-
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
@@ -35,9 +37,7 @@ function MyProfile() {
 
   // Fetch Logged In User
   useEffect(() => {
-
     async function getUserProfile() {
-
       const token = localStorage.getItem("token");
 
       if (!token) {
@@ -47,9 +47,8 @@ function MyProfile() {
       }
 
       try {
-
         const response = await axios.get(
-          "http://localhost:8063/auth/me",
+          `${AUTH_API}/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -67,7 +66,6 @@ function MyProfile() {
         });
 
       } catch (error) {
-
         console.log("Profile Fetch Error:", error);
 
         if (
@@ -85,12 +83,10 @@ function MyProfile() {
     }
 
     getUserProfile();
-
   }, [navigate]);
 
   // Handle Input Change
   function handleChange(e) {
-
     const { name, value } = e.target;
 
     setFormData({
@@ -101,7 +97,6 @@ function MyProfile() {
 
   // Edit Profile
   function handleEdit() {
-
     setFormData({
       name: user.name || "",
       email: user.email || "",
@@ -116,7 +111,6 @@ function MyProfile() {
 
   // Cancel Edit
   function handleCancel() {
-
     setFormData({
       name: user.name || "",
       email: user.email || "",
@@ -131,7 +125,6 @@ function MyProfile() {
 
   // Save Profile
   async function handleSave(e) {
-
     e.preventDefault();
 
     const token = localStorage.getItem("token");
@@ -142,13 +135,12 @@ function MyProfile() {
     }
 
     try {
-
       setSaving(true);
       setErrorMessage("");
       setMessage("");
 
       const response = await axios.put(
-        `http://localhost:8063/auth/${user.id}`,
+        `${AUTH_API}/auth/${user.id}`,
         {
           name: formData.name.trim(),
           email: formData.email.trim(),
@@ -176,7 +168,6 @@ function MyProfile() {
       setIsEditing(false);
 
       if (emailChanged) {
-
         setMessage(
           "Profile updated successfully. Please login again using your new email."
         );
@@ -189,15 +180,12 @@ function MyProfile() {
         }, 2500);
 
       } else {
-
         setMessage(
           response.data || "Profile updated successfully"
         );
-
       }
 
     } catch (error) {
-
       console.log("Profile Update Error:", error);
 
       setErrorMessage(
@@ -227,7 +215,6 @@ function MyProfile() {
   if (!user) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
-
         <UserCircle size={70} className="text-gray-400 mb-4" />
 
         <h2 className="text-2xl font-bold text-gray-800">
@@ -240,15 +227,12 @@ function MyProfile() {
         >
           Login
         </button>
-
       </div>
     );
   }
 
   return (
-
     <div className="min-h-screen bg-gray-100 py-10 px-4">
-
       <div className="max-w-4xl mx-auto">
 
         {/* Back Button */}
@@ -270,7 +254,6 @@ function MyProfile() {
 
           {/* Header */}
           <div className="bg-gradient-to-r from-[#16094A] via-[#351052] to-[#65102F] p-8 text-center">
-
             <UserCircle
               size={90}
               className="text-white mx-auto mb-3"
@@ -283,20 +266,17 @@ function MyProfile() {
             <p className="text-green-300 mt-1">
               Nursery Member
             </p>
-
           </div>
 
           {/* User Details */}
           <div className="p-6 md:p-10">
 
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-
               <h3 className="text-xl font-bold text-gray-800">
                 Personal Information
               </h3>
 
               {!isEditing && (
-
                 <button
                   onClick={handleEdit}
                   className="flex items-center gap-2 bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800"
@@ -304,39 +284,30 @@ function MyProfile() {
                   <Pencil size={17} />
                   Edit Profile
                 </button>
-
               )}
-
             </div>
 
             {/* Success Message */}
             {message && (
-
               <div className="bg-green-100 text-green-800 p-3 rounded-lg mb-5">
                 {message}
               </div>
-
             )}
 
             {/* Error Message */}
             {errorMessage && (
-
               <div className="bg-red-100 text-red-700 p-3 rounded-lg mb-5">
                 {errorMessage}
               </div>
-
             )}
 
             {isEditing ? (
-
               /* Edit Form */
               <form onSubmit={handleSave}>
-
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                   {/* Name */}
                   <div>
-
                     <label className="block text-sm font-semibold text-gray-600 mb-2">
                       Full Name
                     </label>
@@ -349,12 +320,10 @@ function MyProfile() {
                       required
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-700"
                     />
-
                   </div>
 
                   {/* Email */}
                   <div>
-
                     <label className="block text-sm font-semibold text-gray-600 mb-2">
                       Email Address
                     </label>
@@ -367,12 +336,10 @@ function MyProfile() {
                       required
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-700"
                     />
-
                   </div>
 
                   {/* Mobile */}
                   <div>
-
                     <label className="block text-sm font-semibold text-gray-600 mb-2">
                       Mobile Number
                     </label>
@@ -384,12 +351,10 @@ function MyProfile() {
                       onChange={handleChange}
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-700"
                     />
-
                   </div>
 
                   {/* Address */}
                   <div>
-
                     <label className="block text-sm font-semibold text-gray-600 mb-2">
                       Address
                     </label>
@@ -401,14 +366,12 @@ function MyProfile() {
                       rows="2"
                       className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-green-700"
                     />
-
                   </div>
 
                 </div>
 
                 {/* Buttons */}
                 <div className="flex flex-wrap gap-3 mt-8">
-
                   <button
                     type="submit"
                     disabled={saving}
@@ -426,19 +389,15 @@ function MyProfile() {
                     <X size={18} />
                     Cancel
                   </button>
-
                 </div>
-
               </form>
 
             ) : (
-
               /* Profile Details */
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                 {/* Name */}
                 <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-
                   <UserCircle className="text-green-700" size={25} />
 
                   <div>
@@ -450,12 +409,10 @@ function MyProfile() {
                       {user.name || "Not Available"}
                     </p>
                   </div>
-
                 </div>
 
                 {/* Email */}
                 <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-
                   <Mail className="text-green-700" size={25} />
 
                   <div>
@@ -467,12 +424,10 @@ function MyProfile() {
                       {user.email || "Not Available"}
                     </p>
                   </div>
-
                 </div>
 
                 {/* Mobile */}
                 <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-
                   <Phone className="text-green-700" size={25} />
 
                   <div>
@@ -484,12 +439,10 @@ function MyProfile() {
                       {user.mobile || "Not Available"}
                     </p>
                   </div>
-
                 </div>
 
                 {/* Address */}
                 <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-
                   <MapPin className="text-green-700" size={25} />
 
                   <div>
@@ -501,12 +454,10 @@ function MyProfile() {
                       {user.address || "Not Available"}
                     </p>
                   </div>
-
                 </div>
 
                 {/* Role */}
                 <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
-
                   <ShieldCheck className="text-green-700" size={25} />
 
                   <div>
@@ -518,23 +469,16 @@ function MyProfile() {
                       {user.role || "USER"}
                     </p>
                   </div>
-
                 </div>
 
               </div>
-
             )}
 
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   );
-
 }
 
 export default MyProfile;

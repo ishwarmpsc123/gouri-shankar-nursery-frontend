@@ -3,6 +3,7 @@ import { useLocation, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import ProductForm from "./ProductForm.jsx";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 function PotList() {
 
@@ -15,7 +16,7 @@ function PotList() {
   const [potList, setPotList] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8062/product/pot/all")
+    axios.get(`${PRODUCT_API}/product/pot/all`)
       .then((response) => {
         setPotList(response.data);
       })

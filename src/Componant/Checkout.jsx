@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { AUTH_API, PRODUCT_API } from "../api.js";
 
 import {
   CheckCircle2,
@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 function Checkout() {
-
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -32,11 +31,8 @@ function Checkout() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-
     async function getCheckoutDetails() {
-
       try {
-
         const token = localStorage.getItem("token");
 
         if (!token) {
@@ -51,7 +47,7 @@ function Checkout() {
 
         // Get Logged In User
         const userResponse = await axios.get(
-          "http://localhost:8063/auth/me",
+          `${AUTH_API}/auth/me`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -64,13 +60,12 @@ function Checkout() {
 
         // Get Product Details
         const productResponse = await axios.get(
-          `http://localhost:8062/product/${productId}`
+          `${PRODUCT_API}/product/${productId}`
         );
 
         setProduct(productResponse.data);
 
       } catch (err) {
-
         console.error(err);
         setError("Unable to load checkout details!");
 
@@ -80,7 +75,6 @@ function Checkout() {
     }
 
     getCheckoutDetails();
-
   }, [productId, navigate]);
 
   if (loading) {
@@ -96,7 +90,6 @@ function Checkout() {
   if (error || !product || !user) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100">
-
         <h2 className="text-xl font-bold text-red-600">
           {error || "Checkout Details Not Found!"}
         </h2>
@@ -107,7 +100,6 @@ function Checkout() {
         >
           Back to Plants
         </button>
-
       </div>
     );
   }
@@ -119,20 +111,16 @@ function Checkout() {
   const totalAmount = price * quantity;
 
   function handleContinue() {
-
     if (!address.trim()) {
       alert("Please enter your delivery address!");
       return;
     }
 
     alert("Checkout details are ready. Payment integration will be added next!");
-
   }
 
   return (
-
     <div className="min-h-screen bg-[#f1f3f6] pt-3 pb-8 px-4">
-
       <div className="max-w-[1250px] mx-auto">
 
         {/* Back Button */}
@@ -151,7 +139,6 @@ function Checkout() {
 
             {/* Checkout Steps */}
             <div className="bg-white p-5 shadow-sm">
-
               <div className="flex items-center justify-center gap-3 sm:gap-8">
 
                 <div className="flex flex-col items-center">
@@ -184,19 +171,16 @@ function Checkout() {
                 </div>
 
               </div>
-
             </div>
 
-            {/* PRODUCT DETAILS - FIRST */}
+            {/* PRODUCT DETAILS */}
             <div className="bg-white p-5 sm:p-6 shadow-sm">
-
               <h2 className="text-lg font-bold text-gray-800 mb-5 flex items-center gap-2">
                 <Package className="text-green-700" />
                 Order Summary
               </h2>
 
               <div className="flex flex-col sm:flex-row gap-5">
-
                 <div className="w-full sm:w-36 h-36 flex-shrink-0">
                   <img
                     src={product.image}
@@ -206,7 +190,6 @@ function Checkout() {
                 </div>
 
                 <div className="flex-1">
-
                   <h3 className="text-lg font-bold text-gray-800">
                     {product.name}
                   </h3>
@@ -227,18 +210,13 @@ function Checkout() {
                     <Truck size={16} className="inline mr-2" />
                     Delivery available
                   </p>
-
                 </div>
-
               </div>
-
             </div>
 
-            {/* DELIVERY ADDRESS - SECOND */}
+            {/* DELIVERY ADDRESS */}
             <div className="bg-white p-5 sm:p-6 shadow-sm">
-
               <div className="flex justify-between items-center mb-4">
-
                 <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
                   <MapPin className="text-green-700" />
                   Deliver To:
@@ -251,12 +229,10 @@ function Checkout() {
                   <Pencil size={15} />
                   {editAddress ? "Cancel" : "Change"}
                 </button>
-
               </div>
 
               <h3 className="font-bold text-gray-800">
                 {user.name}
-
                 <span className="ml-3 bg-green-100 text-green-800 text-xs px-3 py-1 rounded">
                   HOME
                 </span>
@@ -267,9 +243,7 @@ function Checkout() {
               </p>
 
               {editAddress ? (
-
                 <div className="mt-4">
-
                   <textarea
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
@@ -284,17 +258,12 @@ function Checkout() {
                   >
                     Save Address
                   </button>
-
                 </div>
-
               ) : (
-
                 <p className="text-gray-700 mt-3 leading-7">
                   {address || "Delivery address not available"}
                 </p>
-
               )}
-
             </div>
 
             {/* TERMS */}
@@ -302,25 +271,19 @@ function Checkout() {
               By continuing with the order, you confirm that your delivery
               details are correct.
             </div>
-
           </div>
 
           {/* RIGHT SECTION - PRICE DETAILS */}
           <div className="lg:col-span-1">
-
             <div className="bg-white shadow-sm sticky top-5">
-
               <h2 className="text-xl font-bold text-gray-800 p-5 border-b">
                 Price Details
               </h2>
 
               <div className="p-5 space-y-5">
-
                 <div className="flex justify-between text-gray-700">
                   <span>Selling Price</span>
-                  <span>
-                    ₹{price.toLocaleString("en-IN")}
-                  </span>
+                  <span>₹{price.toLocaleString("en-IN")}</span>
                 </div>
 
                 <div className="flex justify-between text-gray-700">
@@ -337,25 +300,19 @@ function Checkout() {
 
                 <div className="border-t border-dashed pt-5 flex justify-between font-bold text-gray-900 text-lg">
                   <span>Total Amount</span>
-                  <span>
-                    ₹{totalAmount.toLocaleString("en-IN")}
-                  </span>
+                  <span>₹{totalAmount.toLocaleString("en-IN")}</span>
                 </div>
 
                 <div className="bg-green-50 text-green-700 text-center p-3 rounded-lg text-sm font-semibold">
                   <CheckCircle2 size={17} className="inline mr-2" />
                   Your order details are ready!
                 </div>
-
               </div>
-
             </div>
 
             {/* CONTINUE BUTTON */}
             <div className="bg-white shadow-sm mt-3 p-4">
-
               <div className="flex justify-between items-center mb-4">
-
                 <div>
                   <p className="text-sm text-gray-500">
                     Total Amount
@@ -367,7 +324,6 @@ function Checkout() {
                 </div>
 
                 <CreditCard className="text-green-700" size={28} />
-
               </div>
 
               <button
@@ -376,15 +332,11 @@ function Checkout() {
               >
                 CONTINUE
               </button>
-
             </div>
-
           </div>
 
         </div>
-
       </div>
-
     </div>
   );
 }

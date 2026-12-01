@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 import moti1 from "../assets/motif1.webp";
 import nanne from "../assets/div2.avif";
@@ -16,7 +17,7 @@ function Home2() {
   // Get Air Purifying Plants From Backend
   function getAirPurifyingPlants() {
 
-    axios.get("http://localhost:8062/product/filter", {
+    axios.get(`${PRODUCT_API}/product/filter`, {
       params: {
         product: "plant",
         dcategory: "Air Purifying Plants"

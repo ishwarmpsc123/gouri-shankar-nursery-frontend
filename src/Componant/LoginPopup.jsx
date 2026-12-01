@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
+import { AUTH_API } from "../api.js";
 
 import {
   Eye,
@@ -12,7 +13,6 @@ import {
 } from "lucide-react";
 
 function LoginPopup() {
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -33,28 +33,23 @@ function LoginPopup() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:8063/auth/login",
+        `${AUTH_API}/auth/login`,
         {
           email: email,
           password: password,
         }
       );
 
-      // Save JWT token
       const token = response.data;
       localStorage.setItem("token", token);
 
-      // Update Navbar login status
       window.dispatchEvent(new Event("loginStatusChanged"));
 
       alert("Login Successful!");
 
-      // Check where login was initiated
       const redirectPath = location.state?.from;
 
-      // If login initiated from PayNow popup
       if (redirectPath === "/checkout") {
-
         navigate("/checkout", {
           state: {
             productId: location.state?.plant?.id,
@@ -62,20 +57,13 @@ function LoginPopup() {
           },
           replace: true,
         });
-
-      }
-
-      // If login initiated from Navbar Account
-      else {
-
+      } else {
         navigate("/home", {
           replace: true,
         });
-
       }
 
     } catch (error) {
-
       console.error("Login Error:", error);
 
       if (error.response) {
@@ -93,10 +81,8 @@ function LoginPopup() {
   }
 
   return (
-
     <div className="relative min-h-screen flex items-center justify-center bg-gray-100 px-4 py-10">
 
-      {/* Page Back Arrow */}
       <button
         type="button"
         onClick={() => navigate("/home")}
@@ -106,12 +92,9 @@ function LoginPopup() {
         <span className="font-medium">Back to Home</span>
       </button>
 
-      {/* Login Card */}
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
 
-        {/* Heading */}
         <div className="mb-7 text-center">
-
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100">
             <LockKeyhole size={30} className="text-purple-700" />
           </div>
@@ -123,21 +106,16 @@ function LoginPopup() {
           <p className="mt-2 text-gray-500">
             Login to your Gouri Shankar Nursery account
           </p>
-
         </div>
 
-        {/* Login Form */}
         <form onSubmit={handleLogin}>
 
-          {/* Email */}
           <div className="mb-5">
-
             <label className="mb-2 block font-semibold text-gray-700">
               Email Address
             </label>
 
             <div className="flex items-center rounded-lg border border-gray-300 px-3 focus-within:border-purple-600">
-
               <Mail size={20} className="text-gray-400" />
 
               <input
@@ -148,20 +126,15 @@ function LoginPopup() {
                 className="w-full p-3 outline-none"
                 required
               />
-
             </div>
-
           </div>
 
-          {/* Password */}
           <div className="mb-6">
-
             <label className="mb-2 block font-semibold text-gray-700">
               Password
             </label>
 
             <div className="flex items-center rounded-lg border border-gray-300 px-3 focus-within:border-purple-600">
-
               <LockKeyhole size={20} className="text-gray-400" />
 
               <input
@@ -184,12 +157,9 @@ function LoginPopup() {
                   <Eye size={20} />
                 )}
               </button>
-
             </div>
-
           </div>
 
-          {/* Login Button */}
           <button
             type="submit"
             disabled={loading}
@@ -200,37 +170,28 @@ function LoginPopup() {
 
         </form>
 
-        {/* Register Link */}
         <div className="mt-6 text-center">
-
           <p className="text-gray-600">
             Don't have an account?{" "}
-
             <Link
               to="/register"
               className="font-bold text-purple-700 hover:underline"
             >
               Register Now
             </Link>
-
           </p>
-
         </div>
 
-        {/* Home Link */}
         <div className="mt-4 text-center">
-
           <Link
             to="/home"
             className="text-sm text-gray-500 hover:text-purple-700"
           >
             Back to Home
           </Link>
-
         </div>
 
       </div>
-
     </div>
   );
 }

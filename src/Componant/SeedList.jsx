@@ -3,6 +3,7 @@ import { useLocation, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import ProductForm from "./ProductForm.jsx";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 function SeedList() {
 
@@ -15,7 +16,7 @@ function SeedList() {
   const [seedList, setSeedList] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8062/product/seed/all")
+    axios.get(`${PRODUCT_API}/product/seed/all`)
       .then((response) => {
         setSeedList(response.data);
       })

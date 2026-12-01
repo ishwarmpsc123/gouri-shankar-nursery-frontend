@@ -3,6 +3,7 @@ import { useLocation, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import ProductForm from "./ProductForm.jsx";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 function ProductList() {
 
@@ -16,7 +17,7 @@ function ProductList() {
 
   // Get All Plants
   function getPlants() {
-    axios.get("http://localhost:8062/product/plant/all")
+    axios.get(`${PRODUCT_API}/product/plant/all`)
       .then((response) => {
         setProductList(response.data);
       })
@@ -40,7 +41,6 @@ function ProductList() {
 
       {/* Header */}
       <div className="text-center pt-12 px-4">
-
         <h1 className="text-3xl md:text-4xl font-bold text-[#244B35] tracking-wide">
           Welcome to Gouri Shankar Nursery
         </h1>
@@ -48,7 +48,6 @@ function ProductList() {
         <p className="text-[#667568] mt-3 text-sm md:text-base">
           Bring Nature Home – Explore Our Beautiful Plants
         </p>
-
       </div>
 
       {/* Action Buttons */}
@@ -139,7 +138,6 @@ function ProductList() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
 
-                  {/* Plant Label */}
                   <span className="absolute top-3 left-3 bg-green-600 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow">
                     Plant
                   </span>
@@ -149,17 +147,14 @@ function ProductList() {
                 {/* Product Details */}
                 <div className="p-5 flex flex-col flex-1">
 
-                  {/* Product Name */}
                   <h2 className="text-xl font-bold text-gray-800 mb-2 line-clamp-1">
                     {plant.name}
                   </h2>
 
-                  {/* Product Description */}
                   <p className="text-gray-600 text-sm leading-6 line-clamp-3">
                     {plant.tipInfo || plant.description || "Beautiful plant to decorate your home and garden."}
                   </p>
 
-                  {/* Price and Buy Button */}
                   <div className="flex items-center justify-between mt-auto pt-5">
 
                     <div>

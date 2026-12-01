@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { PRODUCT_API } from "../api.js";
 
 import moti1 from "../assets/motif1.webp";
 import nanne from "../assets/div2.avif";
@@ -15,7 +16,7 @@ function WhatsNew() {
 
   function getGardeningTools() {
 
-    axios.get("http://localhost:8062/product/filter", {
+    axios.get(`${PRODUCT_API}/product/filter`, {
       params: {
         product: "gardenTools",
         dcategory: "Gardening Tools"
@@ -33,7 +34,6 @@ function WhatsNew() {
     getGardeningTools();
   }, []);
 
-  // Product click करून PayNow मध्ये जाणे
   const handleProductClick = (item) => {
     navigate("/payPage", {
       state: {
@@ -42,7 +42,6 @@ function WhatsNew() {
     });
   };
 
-  // Slider मध्ये repeat करण्यासाठी पुरेसे items
   const sliderItems = toolList.length > 0
     ? [...toolList, ...toolList, ...toolList, ...toolList]
     : [];
@@ -50,8 +49,6 @@ function WhatsNew() {
   return (
 
     <div className="w-full max-w-full overflow-hidden bg-[#F8F7F1]">
-
-      {/* Title Section */}
 
       <div className="w-full max-w-[1170px] h-[180px] bg-[#F8F7F1] mx-auto">
 
@@ -88,9 +85,6 @@ function WhatsNew() {
 
       </div>
 
-
-      {/* Nursery Banner */}
-
       <div className="w-full max-w-[400px] h-[100px] mx-auto -mt-20">
 
         <img
@@ -100,9 +94,6 @@ function WhatsNew() {
         />
 
       </div>
-
-
-      {/* Gardening Tools Continuous Circle Slider */}
 
       <div className="w-full max-w-[1170px] mx-auto mt-2 overflow-hidden bg-[#F8F7F1] py-5">
 
@@ -143,8 +134,6 @@ function WhatsNew() {
 
             <div className="circle-slider-track">
 
-              {/* First Group */}
-
               <div className="circle-slider-group">
 
                 {sliderItems.slice(0, toolList.length * 2).map((item, index) => (
@@ -154,8 +143,6 @@ function WhatsNew() {
                     onClick={() => handleProductClick(item)}
                     className="w-[165px] shrink-0 flex flex-col items-center gap-3 cursor-pointer"
                   >
-
-                    {/* Product Image */}
 
                     <div className="w-[130px] h-[130px] rounded-full bg-white overflow-hidden shadow-lg shadow-[#DCE8D9] border border-[#E8EDE5] transition duration-500 hover:scale-105">
 
@@ -167,12 +154,8 @@ function WhatsNew() {
 
                     </div>
 
-                    {/* Product Name */}
-
                     <div className="w-[130px] text-center text-sm font-bold text-[#263D30] hover:text-[#286344]">
-
                       {item.name}
-
                     </div>
 
                   </div>
@@ -180,9 +163,6 @@ function WhatsNew() {
                 ))}
 
               </div>
-
-
-              {/* Second Identical Group */}
 
               <div className="circle-slider-group">
 
@@ -194,8 +174,6 @@ function WhatsNew() {
                     className="w-[165px] shrink-0 flex flex-col items-center gap-3 cursor-pointer"
                   >
 
-                    {/* Product Image */}
-
                     <div className="w-[130px] h-[130px] rounded-full bg-white overflow-hidden shadow-lg shadow-[#DCE8D9] border border-[#E8EDE5] transition duration-500 hover:scale-105">
 
                       <img
@@ -206,12 +184,8 @@ function WhatsNew() {
 
                     </div>
 
-                    {/* Product Name */}
-
                     <div className="w-[130px] text-center text-sm font-bold text-[#263D30] hover:text-[#286344]">
-
                       {item.name}
-
                     </div>
 
                   </div>
@@ -227,24 +201,16 @@ function WhatsNew() {
         ) : (
 
           <div className="text-center py-10 text-[#788579]">
-
             No Gardening Tools products found.
-
           </div>
 
         )}
 
       </div>
 
-
-      {/* Product Section */}
-
       <div className="w-full max-w-[1170px] mx-auto pt-10 px-3">
 
         <div className="flex">
-
-          {/* Product Cards इथे add कर */}
-
         </div>
 
         <div className="text-center -mt-5">
