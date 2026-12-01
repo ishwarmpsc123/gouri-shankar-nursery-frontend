@@ -1,6 +1,5 @@
 
-import Video from "../assets/Video.mp4";
-import Navbar from "./Navbar.jsx";
+import Video from "../assets/video.mp4";import Navbar from "./Navbar.jsx"
 import { Link } from "react-router-dom";
 import Home1 from "../HomeFonction/Home1.jsx";
 import Home2 from "../HomeFonction/Home2.jsx";
