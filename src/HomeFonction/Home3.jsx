@@ -5,287 +5,395 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import { PRODUCT_API } from "../api.js";
 
-import moti1 from "../assets/motif1.webp";
-import nanne from "../assets/div2.avif";
-import diya from "../assets/diya.avif";
-
 function Home3() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [plantList, setPlantList] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const [visibleCards, setVisibleCards] = useState(() => {
+    if (typeof window !== "undefined") {
+      if (window.innerWidth < 640) return 3;
+      if (window.innerWidth < 1024) return 2;
+    }
+    return 3.5;
+  });
+
+  // Responsive card count
+  useEffect(() => {
+    const updateVisibleCards = () => {
+      if (window.innerWidth < 640) {
+        setVisibleCards(3);
+      } else if (window.innerWidth < 1024) {
+        setVisibleCards(2);
+      } else {
+        setVisibleCards(3.5);
+      }
+    };
+
+    updateVisibleCards();
+    window.addEventListener("resize", updateVisibleCards);
+
+    return () => {
+      window.removeEventListener("resize", updateVisibleCards);
+    };
+  }, []);
 
   // Get Flower Bulbs From Backend
-  function getFlowerBulbs() {
-    axios.get(`${PRODUCT_API}/product/filter`, {
-      params: {
-        product: "plant",
-        dcategory: "Flower Bulbs"
-      }
-    })
-      .then((response) => {
-        setPlantList(response.data);
-        setCurrentIndex(0);
-      })
-      .catch((error) => {
-        console.log("Error fetching Flower Bulbs:", error);
+  async function getFlowerBulbs() {
+    try {
+      setLoading(true);
+
+      const response = await axios.get(`${PRODUCT_API}/product/filter`, {
+        params: {
+          product: "plant",
+          dcategory: "Flower Bulbs",
+        },
       });
+
+      const data = response.data;
+
+      if (Array.isArray(data)) {
+        setPlantList(data);
+      } else if (Array.isArray(data?.data)) {
+        setPlantList(data.data);
+      } else if (Array.isArray(data?.content)) {
+        setPlantList(data.content);
+      } else {
+        console.error("Unexpected API response:", data);
+        setPlantList([]);
+      }
+
+      setCurrentIndex(0);
+    } catch (error) {
+      console.error("Error fetching Flower Bulbs:", error);
+      setPlantList([]);
+    } finally {
+      setLoading(false);
+    }
   }
 
-  // Load Flower Bulbs
   useEffect(() => {
     getFlowerBulbs();
   }, []);
 
-  // Maximum Slide Index
-  const maxIndex = Math.max(0, plantList.length - 3.5);
+  // Reset slider when screen size changes
+  useEffect(() => {
+    setCurrentIndex(0);
+  }, [visibleCards]);
 
-  // Next Slide
+  // Slider Calculation
+  const maxIndex = Math.max(0, plantList.length - visibleCards);
+
+  const trackWidth =
+    plantList.length > 0
+      ? `${(plantList.length * 100) / visibleCards}%`
+      : "100%";
+
+  const slidePosition =
+    plantList.length > 0
+      ? (currentIndex * 100) / plantList.length
+      : 0;
+
+  // One card per click
   const nextSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      Math.min(prevIndex + 1, maxIndex)
-    );
+    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
   };
 
-  // Previous Slide
   const prevSlide = () => {
-    setCurrentIndex((prevIndex) =>
-      Math.max(prevIndex - 1, 0)
-    );
+    setCurrentIndex((prev) => Math.max(prev - 1, 0));
   };
 
   return (
-    <div className="bg-[#F8F7F1]">
+    <div className="bg-[#F8F7F1] pb-10 sm:pb-12 overflow-hidden">
 
-      {/* Title Section - Same as Home2 */}
-      <div className="w-[1170px] h-[180px] bg-[#F8F7F1] mx-auto">
+      {/* TITLE SECTION */}
+      <div className="w-full max-w-[1170px] mx-auto px-4 sm:px-5 pt-7 sm:pt-10 pb-5 sm:pb-8">
+        <div className="text-center">
 
-        <div className="flex items-center justify-between px-5">
+          <p className="text-xs sm:text-sm font-semibold tracking-[3px] sm:tracking-[4px] uppercase text-[#548B57] mb-2 sm:mb-3">
+            Easy to Grow
+          </p>
 
-          {/* Left Image */}
-          <div className="w-[150px] h-[130px] -ml-9">
-            <img
-              src={moti1}
-              alt="Motif"
-              className="w-full h-full object-contain"
-            />
-          </div>
-
-          {/* Center Title */}
           <h1
             style={{ color: "#244B35" }}
-            className="text-5xl font-bold text-center whitespace-nowrap mt-12"
+            className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-wide"
           >
             Beginner Friendly
           </h1>
 
-          {/* Right Image */}
-          <div className="w-[150px] h-[130px] -mr-9">
-            <img
-              src={moti1}
-              alt="Motif"
-              className="w-full h-full object-contain"
-            />
-          </div>
+          <div className="w-16 sm:w-20 h-1 bg-[#548B57] rounded-full mx-auto mt-4 sm:mt-5"></div>
 
         </div>
       </div>
 
-      {/* Banner Image Section */}
-      <div className="w-[400px] h-[100px] mx-auto -mt-22">
-        <img
-          src={nanne}
-          alt="Nursery Banner"
-          className="w-full h-full object-contain"
-        />
-      </div>
+      {/* PRODUCT SLIDER */}
+      <div className="w-full max-w-[1170px] mx-auto relative px-2 sm:px-3">
 
-      {/* Product Slider */}
-      <div className="w-[1170px] mx-auto mt-6 relative">
+        {loading ? (
+          <div className="w-full py-16 text-center text-[#286344]">
+            Loading Flower Bulbs...
+          </div>
+        ) : plantList.length > 0 ? (
 
-        <div className="overflow-hidden">
-
-          <div
-            className="flex transition-transform duration-500 ease-in-out"
-            style={{
-              transform: `translateX(-${currentIndex * (100 / 3.5)}%)`
-            }}
-          >
-
-            {plantList.map((plant) => (
+          <>
+            {/* SLIDER VIEWPORT */}
+            <div className="overflow-hidden">
 
               <div
-                key={plant.id}
-                className="w-[28.5714%] shrink-0 p-3"
+                className="flex items-stretch transition-transform duration-500 ease-in-out"
+                style={{
+                  width: trackWidth,
+                  transform: `translateX(-${slidePosition}%)`,
+                }}
               >
 
-                {/* Professional Product Card */}
-                <div
-                  className="
-                    h-[470px]
-                    bg-white
-                    rounded-2xl
-                    overflow-hidden
-                    shadow-lg
-                    hover:shadow-2xl
-                    border border-[#E8EDE5]
-                    flex flex-col
-                    transition-all duration-300
-                    hover:-translate-y-2
-                    group
-                  "
-                >
+                {plantList.map((plant) => (
 
-                  {/* Product Image */}
-                  <div className="relative h-[265px] overflow-hidden bg-[#F1F4ED]">
+                  <div
+                    key={plant.id}
+                    className="shrink-0 min-w-0 p-1 sm:p-2 lg:p-3 flex"
+                    style={{
+                      flex: `0 0 ${100 / plantList.length}%`,
+                    }}
+                  >
 
-                    <img
-                      src={plant.image}
-                      alt={plant.name}
+                    {/* PRODUCT CARD */}
+                    <div
                       className="
-                        w-full h-full
-                        object-cover
-                        transition-transform duration-700
-                        group-hover:scale-110
+                        w-full h-[290px]
+                        sm:h-[420px]
+                        lg:h-[470px]
+                        bg-white
+                        rounded-xl sm:rounded-2xl
+                        overflow-hidden
+                        shadow-md hover:shadow-xl
+                        border border-[#E8EDE5]
+                        flex flex-col
+                        transition-all duration-300
+                        hover:-translate-y-1 sm:hover:-translate-y-2
+                        group
                       "
-                    />
+                    >
 
-                    {/* Category Badge */}
-                    <div className="absolute top-3 left-3">
+                      {/* PRODUCT IMAGE */}
+                      <div className="
+                        relative
+                        h-[105px]
+                        min-[380px]:h-[120px]
+                        sm:h-[210px]
+                        lg:h-[265px]
+                        shrink-0
+                        overflow-hidden
+                        bg-[#F1F4ED]
+                      ">
 
-                      <span className="flex items-center gap-1 bg-[#E8F1E5] text-[#286344] text-xs font-semibold px-3 py-1.5 rounded-full shadow-md">
-                        <Leaf size={13} />
-                        Flower Bulbs
-                      </span>
-
-                    </div>
-
-                  </div>
-
-                  {/* Product Details */}
-                  <div className="p-5 flex flex-col flex-1">
-
-                    {/* Product Name */}
-                    <h2 className="text-lg font-bold text-[#263D30] line-clamp-1">
-                      {plant.name}
-                    </h2>
-
-                    {/* Description */}
-                    <p className="text-sm text-gray-500 mt-2 leading-6 line-clamp-3">
-                      {plant.tipInfo || plant.description || "Bring freshness and natural beauty to your home with this beautiful plant."}
-                    </p>
-
-                    {/* Divider */}
-                    <div className="border-t border-[#E8EDE5] mt-auto pt-4">
-
-                      <div className="flex items-center justify-between">
-
-                        {/* Price */}
-                        <div>
-                          <p className="text-xs text-gray-400 font-medium">
-                            Price
-                          </p>
-
-                          <p className="text-2xl font-bold text-[#286344]">
-                            ₹{plant.price}
-                          </p>
-                        </div>
-
-                        {/* Buy Now */}
-                        <Link
-                          to="/payPage"
-                          state={{ plant: plant }}
+                        <img
+                          src={plant.image}
+                          alt={plant.name}
+                          loading="lazy"
                           className="
-                            bg-[#286344]
-                            hover:bg-[#1F4D35]
-                            text-white
-                            px-4 py-2.5
-                            rounded-lg
-                            text-sm
-                            font-semibold
-                            shadow-md
-                            transition-all duration-300
-                            hover:scale-105
-                            active:scale-95
+                            w-full h-full
+                            object-cover
+                            transition-transform duration-700
+                            group-hover:scale-110
                           "
-                        >
-                          Buy Now
-                        </Link>
+                        />
+
+                        {/* CATEGORY BADGE */}
+                        <div className="absolute top-1.5 left-1 sm:top-3 sm:left-3">
+                          <span className="
+                            flex items-center gap-1
+                            bg-[#E8F1E5]
+                            text-[#286344]
+                            text-[8px] sm:text-xs
+                            font-semibold
+                            px-1.5 py-1
+                            sm:px-3 sm:py-1.5
+                            rounded-full shadow-md
+                          ">
+                            <Leaf size={10} className="sm:w-[13px] sm:h-[13px]" />
+                            Flower Bulbs
+                          </span>
+                        </div>
 
                       </div>
 
+                      {/* PRODUCT DETAILS */}
+                      <div className="
+                        p-2
+                        min-[380px]:p-2.5
+                        sm:p-4
+                        lg:p-5
+                        flex flex-col flex-1
+                        min-w-0
+                      ">
+
+                        {/* PRODUCT NAME */}
+                        <h2 className="
+                          text-[11px]
+                          min-[380px]:text-xs
+                          sm:text-base
+                          lg:text-lg
+                          font-bold text-[#263D30]
+                          line-clamp-2
+                          leading-tight
+                          min-h-[27px]
+                          sm:min-h-0
+                        ">
+                          {plant.name}
+                        </h2>
+
+                        {/* DESCRIPTION */}
+                        <p className="
+                          text-[9px]
+                          min-[380px]:text-[10px]
+                          sm:text-xs
+                          lg:text-sm
+                          text-gray-500
+                          mt-1 sm:mt-2
+                          leading-4 sm:leading-5 lg:leading-6
+                          line-clamp-2 sm:line-clamp-3
+                        ">
+                          {plant.tipInfo ||
+                            plant.description ||
+                            "Bring freshness and natural beauty to your home with this beautiful plant."}
+                        </p>
+
+                        {/* PRICE AND VIEW BUTTON */}
+                        <div className="
+                          border-t border-[#E8EDE5]
+                          mt-2 sm:mt-auto
+                          pt-2 sm:pt-3 lg:pt-4
+                        ">
+
+                          <div className="flex items-center justify-between gap-1">
+
+                            {/* PRICE */}
+                            <div className="min-w-0">
+                              <p className="text-[9px] sm:text-xs text-gray-400 font-medium">
+                                Price
+                              </p>
+
+                              <p className="
+                                text-sm
+                                min-[380px]:text-base
+                                sm:text-xl
+                                lg:text-2xl
+                                font-bold text-[#286344]
+                                truncate
+                              ">
+                                ₹{plant.price}
+                              </p>
+                            </div>
+
+                            {/* VIEW BUTTON */}
+                            <Link
+                              to="/payPage"
+                              state={{ plant: plant }}
+                              className="
+                                bg-[#286344]
+                                hover:bg-[#1F4D35]
+                                text-white
+                                px-2 py-1.5
+                                min-[380px]:px-2.5
+                                sm:px-4 sm:py-2
+                                lg:px-5 lg:py-2.5
+                                rounded-md sm:rounded-lg
+                                text-[10px]
+                                sm:text-xs
+                                lg:text-sm
+                                font-semibold
+                                shadow-sm sm:shadow-md
+                                transition-all duration-300
+                                hover:scale-105 active:scale-95
+                                min-w-[38px]
+                                sm:min-w-[65px]
+                                lg:min-w-[85px]
+                                text-center
+                              "
+                            >
+                              View
+                            </Link>
+
+                          </div>
+                        </div>
+
+                      </div>
                     </div>
-
                   </div>
-
-                </div>
+                ))}
 
               </div>
+            </div>
 
-            ))}
+            {/* PREVIOUS ARROW */}
+            <button
+              onClick={prevSlide}
+              disabled={currentIndex === 0}
+              aria-label="Previous products"
+              className="
+                absolute
+                left-0 sm:-left-2 md:-left-10
+                top-1/2 -translate-y-1/2
+                bg-[#286344] text-white
+                p-1.5 sm:p-2.5 md:p-3
+                rounded-full shadow-lg
+                hover:bg-[#1F4D35]
+                disabled:opacity-30
+                disabled:cursor-not-allowed
+                transition z-10
+              "
+            >
+              <ChevronLeft size={20} className="sm:w-6 sm:h-6 md:w-7 md:h-7" />
+            </button>
 
+            {/* NEXT ARROW */}
+            <button
+              onClick={nextSlide}
+              disabled={currentIndex >= maxIndex}
+              aria-label="Next products"
+              className="
+                absolute
+                right-0 sm:-right-2 md:-right-10
+                top-1/2 -translate-y-1/2
+                bg-[#286344] text-white
+                p-1.5 sm:p-2.5 md:p-3
+                rounded-full shadow-lg
+                hover:bg-[#1F4D35]
+                disabled:opacity-30
+                disabled:cursor-not-allowed
+                transition z-10
+              "
+            >
+              <ChevronRight size={20} className="sm:w-6 sm:h-6 md:w-7 md:h-7" />
+            </button>
+          </>
+
+        ) : (
+
+          <div className="w-full py-16 text-center text-gray-500">
+            No Flower Bulbs available.
           </div>
-        </div>
 
-        {/* Previous Arrow */}
-        <button
-          onClick={prevSlide}
-          disabled={currentIndex === 0}
-          className="
-            absolute -left-12 top-1/2 -translate-y-1/2
-            bg-[#286344] text-white
-            p-3 rounded-full
-            shadow-lg
-            hover:bg-[#1F4D35]
-            disabled:opacity-40
-            transition
-          "
-        >
-          <ChevronLeft size={28} />
-        </button>
+        )}
 
-        {/* Next Arrow */}
-        <button
-          onClick={nextSlide}
-          disabled={currentIndex >= maxIndex}
-          className="
-            absolute -right-12 top-1/2 -translate-y-1/2
-            bg-[#286344] text-white
-            p-3 rounded-full
-            shadow-lg
-            hover:bg-[#1F4D35]
-            disabled:opacity-40
-            transition
-          "
-        >
-          <ChevronRight size={28} />
-        </button>
-
-        {/* View All */}
-        <div className="text-center mt-5">
-
+        {/* VIEW ALL */}
+        <div className="text-center mt-5 sm:mt-6">
           <Link
             to="/subcategory"
             state={{
               category: "Bulbs",
               product: "plant",
-              dcategory: "Flower Bulbs"
+              dcategory: "Flower Bulbs",
             }}
             style={{ color: "#286344" }}
-            className="text-xl font-bold hover:underline"
+            className="text-base sm:text-xl font-bold hover:underline"
           >
             View All
           </Link>
-
         </div>
 
-        {/* Bottom Image */}
-        <img
-          src={diya}
-          alt="Flower Bulbs"
-          className="w-full h-full object-cover rounded-full pt-10"
-        />
-
       </div>
-
     </div>
   );
 }

@@ -1,6 +1,11 @@
 
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight, BadgeCheck, Star } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  BadgeCheck,
+  Star
+} from "lucide-react";
 
 function CustomerReviews() {
   const sliderRef = useRef(null);
@@ -73,21 +78,32 @@ function CustomerReviews() {
   ];
 
   const scrollSlider = (direction) => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: direction === "left" ? -480 : 480,
-        behavior: "smooth"
-      });
-    }
+    const slider = sliderRef.current;
+    if (!slider) return;
+
+    const card = slider.querySelector(".review-card");
+    if (!card) return;
+
+    const isDesktop = window.innerWidth >= 1024;
+    const visibleCards = isDesktop ? 3 : 2;
+
+    const styles = window.getComputedStyle(slider);
+    const gap = parseFloat(styles.columnGap) || 0;
+
+    const scrollAmount =
+      (card.getBoundingClientRect().width + gap) * visibleCards;
+
+    slider.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth"
+    });
   };
 
   return (
-    <section className="w-full bg-[#FFF7F5] py-12 md:py-16 overflow-hidden">
-
-      {/* Heading */}
-      <div className="text-center px-4 mb-10 md:mb-12">
+<section className="w-full bg-[#FFF7F5] overflow-hidden pt-8 sm:pt-10 md:pt-0 pb-8 sm:pb-10 md:pb-12">      {/* Heading */}
+      <div className="text-center px-4 mb-8 sm:mb-10 md:mb-12">
         <h1 className="text-[#171717] font-bold font-serif
-          text-3xl sm:text-4xl md:text-[54px]
+          text-2xl sm:text-4xl md:text-[54px]
           leading-tight">
           1,00,000+ plant parents and counting.
         </h1>
@@ -99,39 +115,40 @@ function CustomerReviews() {
         {/* Left Arrow */}
         <button
           onClick={() => scrollSlider("left")}
-          className="absolute left-3 md:left-5 top-1/2
+          className="absolute left-1 sm:left-3 md:left-5 top-1/2
           -translate-y-1/2 z-20
-          w-11 h-11 rounded-full
-          bg-[#07563D] text-white
+          w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11
+          rounded-full bg-[#07563D] text-white
           flex items-center justify-center
           shadow-lg transition-all duration-300
           hover:bg-[#043F2C] hover:scale-110"
           aria-label="Previous reviews"
         >
-          <ChevronLeft size={25} />
+          <ChevronLeft size={22} />
         </button>
 
         {/* Right Arrow */}
         <button
           onClick={() => scrollSlider("right")}
-          className="absolute right-3 md:right-5 top-1/2
+          className="absolute right-1 sm:right-3 md:right-5 top-1/2
           -translate-y-1/2 z-20
-          w-11 h-11 rounded-full
-          bg-[#07563D] text-white
+          w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11
+          rounded-full bg-[#07563D] text-white
           flex items-center justify-center
           shadow-lg transition-all duration-300
           hover:bg-[#043F2C] hover:scale-110"
           aria-label="Next reviews"
         >
-          <ChevronRight size={25} />
+          <ChevronRight size={22} />
         </button>
 
-        {/* Cards */}
+        {/* Cards Container */}
         <div
           ref={sliderRef}
-          className="flex gap-5 md:gap-6
+          className="flex gap-3 sm:gap-5 md:gap-6
           overflow-x-auto scroll-smooth
-          px-12 md:px-16 pb-4 pt-2"
+          px-11 sm:px-14 md:px-16
+          pt-3 pb-5"
           style={{
             scrollbarWidth: "none",
             msOverflowStyle: "none"
@@ -141,15 +158,15 @@ function CustomerReviews() {
           {reviews.map((item, index) => (
             <div
               key={item.id}
-              className={`flex-none
-              w-[290px] sm:w-[380px] md:w-[450px]
-              min-h-[320px] md:min-h-[320px]
-              rounded-[20px]
-              p-6 sm:p-8 md:p-10
-              flex flex-col justify-between
+              className={`review-card flex-none
+              rounded-2xl sm:rounded-[20px]
+              min-h-[230px] sm:min-h-[280px] md:min-h-[300px]
+              p-3
+              sm:px-6 sm:pt-5 sm:pb-6
+              md:px-8 md:pt-5 md:pb-8
+              flex flex-col
               transition-all duration-300 ease-out
-              hover:-translate-y-2
-              hover:shadow-xl
+              hover:-translate-y-1 hover:shadow-xl
               ${
                 index % 2 === 0
                   ? "bg-[#D6D3CB]"
@@ -161,11 +178,11 @@ function CustomerReviews() {
               <div>
 
                 {/* Stars */}
-                <div className="flex gap-[3px] mb-7">
+                <div className="flex items-center gap-1 mb-3 sm:mb-5 md:mb-6">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <Star
                       key={star}
-                      size={27}
+                      className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 flex-shrink-0"
                       fill="#07563D"
                       color="#07563D"
                       strokeWidth={1.5}
@@ -175,36 +192,40 @@ function CustomerReviews() {
 
                 {/* Review Text */}
                 <p className="text-[#07563D]
-                  text-lg sm:text-xl md:text-[24px]
-                  font-semibold leading-[1.4]
-                  font-sans">
+                  text-[13px] sm:text-base md:text-lg lg:text-[21px]
+                  font-semibold leading-[1.45] sm:leading-[1.55]
+                  font-sans break-words">
                   "{item.review}"
                 </p>
 
               </div>
 
               {/* Customer Details */}
-              <div className="flex items-center gap-4 mt-8">
+              <div className="flex items-center gap-2 sm:gap-3
+                mt-4 sm:mt-5 md:mt-6
+                pt-3 sm:pt-4
+                border-t border-[#07563D]/15">
 
                 {/* Customer Image */}
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-[56px] h-[56px]
+                  className="w-9 h-9 sm:w-12 sm:h-12 md:w-[54px] md:h-[54px]
                   rounded-full object-cover
-                  border-2 border-white/50"
+                  border-2 border-white/70 flex-shrink-0"
                 />
 
                 {/* Name and City */}
-                <div>
-                  <div className="flex items-center gap-1.5">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1">
                     <h3 className="text-[#102D24]
-                      font-bold text-base md:text-lg">
+                      font-bold text-xs sm:text-sm md:text-base
+                      leading-tight">
                       {item.name}
                     </h3>
 
                     <BadgeCheck
-                      size={19}
+                      className="w-4 h-4 md:w-[18px] md:h-[18px] flex-shrink-0"
                       fill="#269BEF"
                       color="white"
                       strokeWidth={2}
@@ -212,7 +233,7 @@ function CustomerReviews() {
                   </div>
 
                   <p className="text-[#35483F]
-                    text-sm md:text-base">
+                    text-[11px] sm:text-sm mt-1">
                     {item.city}
                   </p>
                 </div>
@@ -224,6 +245,27 @@ function CustomerReviews() {
 
         </div>
       </div>
+
+      {/* Responsive Card Width */}
+      <style>{`
+        .review-card {
+          box-sizing: border-box;
+          width: calc((100vw - 100px) / 2);
+        }
+
+        @media (min-width: 640px) {
+          .review-card {
+            width: calc((100vw - 160px) / 2);
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .review-card {
+            width: calc((100vw - 176px) / 3);
+          }
+        }
+      `}</style>
+
     </section>
   );
 }

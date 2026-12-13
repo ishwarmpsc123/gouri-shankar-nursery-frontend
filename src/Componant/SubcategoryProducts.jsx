@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import axios from "axios";
 import { PRODUCT_API } from "../api.js";
+import LeftBar from "./LeftBar.jsx";
 
 function SubcategoryProducts() {
 
@@ -16,6 +17,7 @@ function SubcategoryProducts() {
 
   useEffect(() => {
 
+    // Check category information
     if (!product || !dcategory) {
       setProductList([]);
       setError("Category information is missing.");
@@ -25,17 +27,24 @@ function SubcategoryProducts() {
     setLoading(true);
     setError("");
 
+    // Same API for all categories
+    const apiUrl = `${PRODUCT_API}/product/filter`;
+
+    const params = {
+      product: product,
+      dcategory: dcategory
+    };
+
     console.log("Filter Request:", {
+      category,
       product,
-      dcategory
+      dcategory,
+      apiUrl,
+      params
     });
 
-    axios.get(`${PRODUCT_API}/product/filter`, {
-      params: {
-        product: product,
-        dcategory: dcategory
-      }
-    })
+    axios.get(apiUrl, { params })
+
       .then((response) => {
 
         console.log("Filter Response:", response.data);
@@ -44,7 +53,15 @@ function SubcategoryProducts() {
           Array.isArray(response.data) ? response.data : []
         );
 
+        if (
+          !Array.isArray(response.data) ||
+          response.data.length === 0
+        ) {
+          setError("");
+        }
+
       })
+
       .catch((error) => {
 
         console.log("Error:", error);
@@ -55,164 +72,356 @@ function SubcategoryProducts() {
         setError("Unable to load products. Please try again.");
 
       })
+
       .finally(() => {
         setLoading(false);
       });
 
-  }, [product, dcategory]);
+  }, [product, dcategory, category]);
 
   return (
 
-    <div className="min-h-screen bg-[#F8F7F1] py-10">
+    <div className="
+      min-h-screen
+      bg-[#F8F7F1]
+      -mt-10
+      pb-16
+      overflow-x-clip
+    ">
 
-      <div className="text-center mb-10 px-4">
+      <div className="
+        max-w-[1500px]
+        mx-auto
+        px-1
+        min-[380px]:px-1.5
+        sm:px-4
+        md:px-6
+        flex
+        items-start
+        gap-1.5
+        sm:gap-5
+        lg:gap-6
+      ">
 
-        <p className="text-sm font-semibold uppercase tracking-[3px] text-[#548B57] mb-2">
-          Discover Nature
-        </p>
+        {/* LEFT SIDEBAR */}
+        <aside
+          className="
+            w-[110px]
+            min-[380px]:w-[115px]
+            sm:w-[175px]
+            lg:w-[190px]
+            shrink-0
+            sticky
+            top-20
+            self-start
+            h-[calc(100vh-85px)]
+            overflow-y-auto
+            overflow-x-hidden
+            custom-sidebar-scroll
+            pt-6
+            pb-3
+          "
+        >
+          <LeftBar />
+        </aside>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-[#244B35]">
-          {category} - {dcategory}
-        </h1>
+        {/* MAIN CONTENT */}
+        <main className="flex-1 min-w-0 flex flex-col items-center">
 
-        <p className="text-[#788579] mt-3 text-base">
-          Explore our beautiful collection and bring nature closer to you
-        </p>
+          {/* PAGE TITLE */}
+          <div className="w-full max-w-[1150px] pt-12 px-2">
 
-        <div className="w-24 h-[3px] bg-[#286344] mx-auto mt-5 rounded-full"></div>
+            <div className="text-center">
 
-      </div>
+              <p className="text-sm font-semibold tracking-[3px] uppercase text-[#548B57] mb-2">
+                Discover Nature
+              </p>
 
-      {loading && (
-        <p className="text-[#286344] text-center text-xl font-semibold">
-          Loading Products...
-        </p>
-      )}
+              <h1 className="text-2xl md:text-3xl font-bold text-[#244B35]">
+                {category} - {dcategory}
+              </h1>
 
-      {!loading && error && (
-        <p className="text-red-600 text-center text-xl">
-          {error}
-        </p>
-      )}
+              <p className="text-sm text-[#788579] mt-2">
+                Explore our beautiful collection and bring nature closer to you
+              </p>
 
-      {!loading && !error && (
+              <div className="w-20 h-1 bg-[#548B57] rounded-full mx-auto mt-4"></div>
 
-        <div className="
-          grid
-          grid-cols-1
-          sm:grid-cols-2
-          lg:grid-cols-4
-          gap-5
-          px-6
-          md:px-8
-          lg:px-10
-        ">
+              <div className="w-full h-[1px] bg-[#DCE8D9] mt-6"></div>
 
-          {productList.length > 0 ? (
+            </div>
 
-            productList.map((item) => (
+          </div>
 
-              <div
-                key={item.id}
-                className="w-full"
-              >
+          {/* PRODUCT SECTION */}
+          <section className="w-full max-w-[1150px] mx-auto mt-10">
 
-                <div
-                  className="
-                    min-h-[420px]
-                    bg-white
-                    rounded-2xl
-                    shadow-xl
-                    hover:shadow-2xl
-                    flex flex-col
-                    overflow-hidden
-                    border border-[#E8EDE5]
-                    group
-                    transition-all duration-300
-                  "
-                >
+            {/* LOADING */}
+            {loading && (
+              <p className="text-[#286344] text-center text-xl font-semibold py-16">
+                Loading Products...
+              </p>
+            )}
 
-                  <div className="w-full h-64 overflow-hidden relative bg-[#F1F4ED]">
+            {/* ERROR */}
+            {!loading && error && (
+              <p className="text-red-600 text-center text-lg py-16">
+                {error}
+              </p>
+            )}
 
-                    <img
-                      src={item.image}
-                      alt={item.name}
+            {/* PRODUCT LIST */}
+            {!loading && !error && (
+
+              productList.length === 0 ? (
+
+                <p className="text-center text-[#667568] py-16 text-lg">
+                  No Products Found!
+                </p>
+
+              ) : (
+
+                <div className="
+                  w-full
+                  max-w-[1150px]
+                  grid
+                  grid-cols-3
+                  gap-1
+                  min-[380px]:gap-1.5
+                  sm:gap-3
+                  lg:gap-6
+                  items-stretch
+                  min-w-0
+                ">
+
+                  {productList.map((item) => (
+
+                    <div
+                      key={item.id}
                       className="
-                        w-full h-full object-cover
-                        transition-transform duration-700
-                        group-hover:scale-110
+                        w-full
+                        min-w-0
+                        h-[245px]
+                        min-[380px]:h-[265px]
+                        sm:h-[390px]
+                        lg:h-[430px]
+                        bg-white
+                        rounded-md
+                        sm:rounded-2xl
+                        shadow-sm
+                        sm:shadow-lg
+                        hover:shadow-2xl
+                        flex
+                        flex-col
+                        overflow-hidden
+                        border
+                        border-[#E8EDE5]
+                        group
+                        transition-all
+                        duration-300
+                        sm:hover:-translate-y-2
                       "
-                    />
+                    >
 
-                    <span className="
-                      absolute top-3 left-3
-                      bg-[#286344]
-                      text-white
-                      text-xs font-semibold
-                      px-3 py-1
-                      rounded-full
-                    ">
-                      {category || "Plant"}
-                    </span>
+                      {/* PRODUCT IMAGE */}
+                      <div className="
+                        w-full
+                        h-[90px]
+                        min-[380px]:h-[100px]
+                        sm:h-[210px]
+                        lg:h-[265px]
+                        shrink-0
+                        overflow-hidden
+                        relative
+                        bg-[#F1F4ED]
+                      ">
 
-                  </div>
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="
+                            w-full h-full
+                            object-cover
+                            transition-transform duration-700
+                            group-hover:scale-110
+                          "
+                        />
 
-                  <div className="p-4 flex flex-col flex-1">
+                        <div className="absolute top-1 left-1 sm:top-3 sm:left-3">
 
-                    <h2 className="text-xl font-semibold mt-2 text-gray-800">
-                      {item.name}
-                    </h2>
+                          <span className="
+                            flex items-center gap-1
+                            bg-[#E8F1E5]
+                            text-[#286344]
+                            text-[6px]
+                            min-[380px]:text-[7px]
+                            sm:text-xs
+                            font-semibold
+                            px-1
+                            sm:px-3
+                            py-0.5
+                            sm:py-1.5
+                            rounded-full
+                            shadow-md
+                          ">
+                            {category || "Plant"}
+                          </span>
 
-                    <p className="text-gray-500 mt-3 leading-6">
-                      {item.tipInfo}
-                    </p>
+                        </div>
 
-                    <div className="flex items-center justify-between mt-auto pt-5">
+                      </div>
 
-                      <p className="text-xl font-bold text-[#286344]">
-                        ₹{item.price}
-                      </p>
+                      {/* PRODUCT DETAILS */}
+                      <div className="
+                        px-1
+                        min-[380px]:px-1.5
+                        sm:px-4
+                        py-1.5
+                        min-[380px]:py-2
+                        sm:py-3
+                        flex
+                        flex-col
+                        flex-1
+                        min-h-0
+                        min-w-0
+                      ">
 
-                      <Link
-                        to="/payPage"
-                        state={{ plant: item }}
-                        className="
-                          text-white
-                          px-5 py-2
-                          rounded-lg
-                          font-semibold
-                          shadow-md
-                          bg-[#286344]
-                          hover:bg-[#1F4D35]
-                          transition-all duration-300
-                          hover:scale-105
-                          active:scale-95
-                        "
-                      >
-                        Buy Now
-                      </Link>
+                        <h2 className="
+                          text-[7px]
+                          min-[380px]:text-[8px]
+                          sm:text-base
+                          lg:text-lg
+                          font-bold
+                          text-[#263D30]
+                          line-clamp-2
+                          leading-tight
+                          break-words
+                        ">
+                          {item.name}
+                        </h2>
+
+                        <p className="
+                          text-[6px]
+                          min-[380px]:text-[7px]
+                          sm:text-xs
+                          lg:text-sm
+                          text-gray-500
+                          mt-1
+                          leading-tight
+                          sm:leading-5
+                          line-clamp-2
+                          break-words
+                        ">
+                          {item.tipInfo ||
+                            item.description ||
+                            "Bring freshness and natural beauty to your home."}
+                        </p>
+
+                        {/* PRICE AND BUY BUTTON */}
+                        <div className="
+                          flex
+                          items-center
+                          justify-between
+                          gap-1
+                          mt-auto
+                          pt-1
+                          sm:pt-3
+                          border-t
+                          border-[#E8EDE5]
+                        ">
+
+                          <div className="min-w-0">
+
+                            <p className="hidden sm:block text-xs text-gray-400 font-medium">
+                              Price
+                            </p>
+
+                            <p className="
+                              text-[8px]
+                              min-[380px]:text-[9px]
+                              sm:text-xl
+                              lg:text-2xl
+                              font-bold
+                              text-[#286344]
+                              truncate
+                            ">
+                              ₹{item.price}
+                            </p>
+
+                          </div>
+
+                          <Link
+                            to="/payPage"
+                            state={{ plant: item }}
+                            className="
+                              bg-[#286344]
+                              hover:bg-[#1F4D35]
+                              text-white
+                              px-1
+                              min-[380px]:px-1.5
+                              sm:px-4
+                              lg:px-5
+                              py-1
+                              sm:py-2.5
+                              rounded
+                              sm:rounded-lg
+                              text-[6px]
+                              min-[380px]:text-[7px]
+                              sm:text-sm
+                              font-semibold
+                              shadow-md
+                              transition-all
+                              duration-300
+                              text-center
+                              shrink-0
+                              whitespace-nowrap
+                            "
+                          >
+                            Buy Now
+                          </Link>
+
+                        </div>
+
+                      </div>
 
                     </div>
 
-                  </div>
+                  ))}
 
                 </div>
 
-              </div>
+              )
 
-            ))
+            )}
 
-          ) : (
+          </section>
 
-            <p className="text-[#667568] text-xl text-center col-span-full">
-              No Products Found!
-            </p>
+        </main>
 
-          )}
+      </div>
 
-        </div>
+      {/* SIDEBAR SCROLLBAR */}
+      <style>{`
+        .custom-sidebar-scroll {
+          scrollbar-width: thin;
+          scrollbar-color: #A9C5A5 transparent;
+          -webkit-overflow-scrolling: touch;
+          backface-visibility: hidden;
+        }
 
-      )}
+        .custom-sidebar-scroll::-webkit-scrollbar {
+          width: 5px;
+        }
+
+        .custom-sidebar-scroll::-webkit-scrollbar-thumb {
+          background: #A9C5A5;
+          border-radius: 10px;
+        }
+
+        .custom-sidebar-scroll::-webkit-scrollbar-track {
+          background: transparent;
+        }
+      `}</style>
 
     </div>
   );

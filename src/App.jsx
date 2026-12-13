@@ -20,7 +20,8 @@ import MyProfile from "./Componant/MyProfile.jsx";
 import ScrollToTop from "./Componant/ScrollToTop.jsx";
 
 import SubcategoryProducts from "./Componant/SubcategoryProducts.jsx";
-
+import Payment from "./Componant/Payment.jsx";
+import CorporateGifting from "./HomeFonction/CorporateGifting.jsx";
 function App() {
   return (
     <BrowserRouter>
@@ -62,6 +63,12 @@ function App() {
 
         <Route path="/subcategory" element={<SubcategoryProducts />} />
 
+        <Route path="/payment" element={<Payment />} />
+
+<Route
+  path="/corporate-gifting"
+  element={<CorporateGifting />}
+/>
       </Routes>
 
       <Footer />

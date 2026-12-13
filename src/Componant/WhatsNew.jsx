@@ -4,18 +4,13 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { PRODUCT_API } from "../api.js";
 
-import moti1 from "../assets/motif1.webp";
-import nanne from "../assets/div2.avif";
-import diya from "../assets/diya.avif";
-
 function WhatsNew() {
-
   const navigate = useNavigate();
 
   const [toolList, setToolList] = useState([]);
 
+  // Get Gardening Tools
   function getGardeningTools() {
-
     axios.get(`${PRODUCT_API}/product/filter`, {
       params: {
         product: "gardenTools",
@@ -23,10 +18,21 @@ function WhatsNew() {
       }
     })
       .then(response => {
-        setToolList(response.data);
+        const data = response.data;
+
+        if (Array.isArray(data)) {
+          setToolList(data);
+        } else if (Array.isArray(data?.data)) {
+          setToolList(data.data);
+        } else if (Array.isArray(data?.content)) {
+          setToolList(data.content);
+        } else {
+          setToolList([]);
+        }
       })
       .catch(error => {
         console.log("Error fetching Gardening Tools:", error);
+        setToolList([]);
       });
   }
 
@@ -34,6 +40,7 @@ function WhatsNew() {
     getGardeningTools();
   }, []);
 
+  // Product Click
   const handleProductClick = (item) => {
     navigate("/payPage", {
       state: {
@@ -42,60 +49,38 @@ function WhatsNew() {
     });
   };
 
+  // Duplicate items for continuous slider
   const sliderItems = toolList.length > 0
-    ? [...toolList, ...toolList, ...toolList, ...toolList]
+    ? [...toolList, ...toolList]
     : [];
 
   return (
+    <div className="w-full max-w-full overflow-hidden bg-[#F8F7F1] pb-10 sm:pb-12">
 
-    <div className="w-full max-w-full overflow-hidden bg-[#F8F7F1]">
+      {/* TITLE SECTION */}
+      <div className="w-full max-w-[1170px] mx-auto px-4 sm:px-5 pt-8 sm:pt-12 pb-5">
 
-      <div className="w-full max-w-[1170px] h-[180px] bg-[#F8F7F1] mx-auto">
+        <div className="text-center">
 
-        <div className="flex items-center justify-between px-2 sm:px-5">
-
-          <div className="w-[80px] sm:w-[150px] h-[130px] -ml-3 sm:-ml-9 shrink-0">
-
-            <img
-              src={moti1}
-              alt="Motif"
-              className="w-full h-full object-contain"
-            />
-
-          </div>
+          <p className="text-xs sm:text-sm font-semibold tracking-[3px] sm:tracking-[4px] uppercase text-[#548B57] mb-2 sm:mb-3">
+            Explore Your Garden
+          </p>
 
           <h1
             style={{ color: "#244B35" }}
-            className="text-2xl sm:text-4xl md:text-5xl font-bold text-center mt-12"
+            className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide"
           >
             Gardening Tools
           </h1>
 
-          <div className="w-[80px] sm:w-[150px] h-[130px] -mr-3 sm:-mr-9 shrink-0">
-
-            <img
-              src={moti1}
-              alt="Motif"
-              className="w-full h-full object-contain"
-            />
-
-          </div>
+          <div className="w-16 sm:w-20 h-1 bg-[#548B57] rounded-full mx-auto mt-4"></div>
 
         </div>
 
       </div>
 
-      <div className="w-full max-w-[400px] h-[100px] mx-auto -mt-20">
-
-        <img
-          src={nanne}
-          alt="Nursery Banner"
-          className="w-full h-full object-contain"
-        />
-
-      </div>
-
-      <div className="w-full max-w-[1170px] mx-auto mt-2 overflow-hidden bg-[#F8F7F1] py-5">
+      {/* CIRCULAR PRODUCT SLIDER */}
+      <div className="w-full max-w-[1170px] mx-auto overflow-hidden bg-[#F8F7F1] pt-2 pb-5">
 
         <style>
           {`
@@ -125,6 +110,12 @@ function WhatsNew() {
               flex-shrink: 0;
               gap: 0px;
             }
+
+            @media (prefers-reduced-motion: reduce) {
+              .circle-slider-track {
+                animation: none;
+              }
+            }
           `}
         </style>
 
@@ -134,27 +125,71 @@ function WhatsNew() {
 
             <div className="circle-slider-track">
 
+              {/* FIRST GROUP */}
               <div className="circle-slider-group">
 
-                {sliderItems.slice(0, toolList.length * 2).map((item, index) => (
+                {sliderItems.map((item, index) => (
 
                   <div
                     key={`first-${item.id}-${index}`}
                     onClick={() => handleProductClick(item)}
-                    className="w-[165px] shrink-0 flex flex-col items-center gap-3 cursor-pointer"
+                    className="
+                      w-[112px]
+                      min-[380px]:w-[125px]
+                      sm:w-[165px]
+                      shrink-0
+                      flex flex-col items-center
+                      gap-2 sm:gap-3
+                      cursor-pointer
+                      group
+                    "
                   >
 
-                    <div className="w-[130px] h-[130px] rounded-full bg-white overflow-hidden shadow-lg shadow-[#DCE8D9] border border-[#E8EDE5] transition duration-500 hover:scale-105">
+                    {/* CIRCULAR IMAGE */}
+                    <div className="
+                      w-[88px] h-[88px]
+                      min-[380px]:w-[100px] min-[380px]:h-[100px]
+                      sm:w-[130px] sm:h-[130px]
+                      rounded-full
+                      bg-white
+                      overflow-hidden
+                      shadow-md sm:shadow-lg
+                      shadow-[#DCE8D9]
+                      border border-[#E8EDE5]
+                      transition duration-500
+                      group-hover:scale-105
+                    ">
 
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-full h-full object-cover rounded-full"
+                        loading="lazy"
+                        className="
+                          w-full h-full
+                          object-cover
+                          rounded-full
+                          transition-transform duration-500
+                          group-hover:scale-110
+                        "
                       />
 
                     </div>
 
-                    <div className="w-[130px] text-center text-sm font-bold text-[#263D30] hover:text-[#286344]">
+                    {/* PRODUCT NAME */}
+                    <div className="
+                      w-full
+                      px-1
+                      text-center
+                      text-[10px]
+                      min-[380px]:text-xs
+                      sm:text-sm
+                      font-bold
+                      text-[#263D30]
+                      leading-tight
+                      line-clamp-2
+                      group-hover:text-[#286344]
+                      transition-colors
+                    ">
                       {item.name}
                     </div>
 
@@ -164,27 +199,71 @@ function WhatsNew() {
 
               </div>
 
+              {/* SECOND GROUP FOR INFINITE SLIDER */}
               <div className="circle-slider-group">
 
-                {sliderItems.slice(0, toolList.length * 2).map((item, index) => (
+                {sliderItems.map((item, index) => (
 
                   <div
                     key={`second-${item.id}-${index}`}
                     onClick={() => handleProductClick(item)}
-                    className="w-[165px] shrink-0 flex flex-col items-center gap-3 cursor-pointer"
+                    className="
+                      w-[112px]
+                      min-[380px]:w-[125px]
+                      sm:w-[165px]
+                      shrink-0
+                      flex flex-col items-center
+                      gap-2 sm:gap-3
+                      cursor-pointer
+                      group
+                    "
                   >
 
-                    <div className="w-[130px] h-[130px] rounded-full bg-white overflow-hidden shadow-lg shadow-[#DCE8D9] border border-[#E8EDE5] transition duration-500 hover:scale-105">
+                    {/* CIRCULAR IMAGE */}
+                    <div className="
+                      w-[88px] h-[88px]
+                      min-[380px]:w-[100px] min-[380px]:h-[100px]
+                      sm:w-[130px] sm:h-[130px]
+                      rounded-full
+                      bg-white
+                      overflow-hidden
+                      shadow-md sm:shadow-lg
+                      shadow-[#DCE8D9]
+                      border border-[#E8EDE5]
+                      transition duration-500
+                      group-hover:scale-105
+                    ">
 
                       <img
                         src={item.image}
                         alt={item.name}
-                        className="w-full h-full object-cover rounded-full"
+                        loading="lazy"
+                        className="
+                          w-full h-full
+                          object-cover
+                          rounded-full
+                          transition-transform duration-500
+                          group-hover:scale-110
+                        "
                       />
 
                     </div>
 
-                    <div className="w-[130px] text-center text-sm font-bold text-[#263D30] hover:text-[#286344]">
+                    {/* PRODUCT NAME */}
+                    <div className="
+                      w-full
+                      px-1
+                      text-center
+                      text-[10px]
+                      min-[380px]:text-xs
+                      sm:text-sm
+                      font-bold
+                      text-[#263D30]
+                      leading-tight
+                      line-clamp-2
+                      group-hover:text-[#286344]
+                      transition-colors
+                    ">
                       {item.name}
                     </div>
 
@@ -208,32 +287,30 @@ function WhatsNew() {
 
       </div>
 
-      <div className="w-full max-w-[1170px] mx-auto pt-10 px-3">
+      {/* VIEW ALL */}
+      <div className="w-full max-w-[1170px] mx-auto pt-2 sm:pt-3 px-3">
 
-        <div className="flex">
-        </div>
-
-        <div className="text-center -mt-5">
+        <div className="text-center">
 
           <button
+            onClick={() => navigate("/subcategory", {
+              state: {
+                category: "Gardening Tools",
+                product: "gardenTools",
+                dcategory: "Gardening Tools"
+              }
+            })}
             style={{ color: "#286344" }}
-            className="text-xl font-bold hover:underline"
+            className="text-base sm:text-xl font-bold hover:underline"
           >
             View All
           </button>
 
         </div>
 
-        <img
-          src={diya}
-          alt="Gardening Tools"
-          className="w-full h-auto object-cover mt-7"
-        />
-
       </div>
 
     </div>
-
   );
 }
 

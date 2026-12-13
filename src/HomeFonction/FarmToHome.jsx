@@ -1,9 +1,9 @@
 
-import { useRef } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 function FarmToHome() {
-  const sliderRef = useRef(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   const farmStories = [
     {
@@ -40,138 +40,234 @@ function FarmToHome() {
     }
   ];
 
-  const scrollSlider = (direction) => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: direction === "left" ? -320 : 320,
-        behavior: "smooth"
-      });
-    }
+  const visibleCards = 3;
+  const maxIndex = Math.max(0, farmStories.length - visibleCards);
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
   };
 
-  return (
-    <section className="w-full bg-[#009650] overflow-hidden py-6 md:py-7">
+  const prevSlide = () => {
+    setCurrentIndex((prev) => Math.max(prev - 1, 0));
+  };
 
-      {/* Heading Section */}
-      <div className="text-center px-4 mb-6 md:mb-7">
+  const trackWidth =
+    `${(farmStories.length * 100) / visibleCards}%`;
+
+  const slidePosition =
+    (currentIndex * 100) / farmStories.length;
+
+  return (
+    <section className="w-full bg-[#009650] overflow-hidden py-5 sm:py-7">
+
+      {/* HEADING */}
+      <div className="text-center px-3 sm:px-4 mb-5 sm:mb-7">
+
         <h1
-          className="text-white font-bold font-serif
-          text-3xl sm:text-4xl md:text-[52px]
-          leading-tight"
+          className="
+            text-white font-bold font-serif
+            text-2xl sm:text-4xl md:text-[52px]
+            leading-tight
+          "
         >
           From Our Farm to Your Home
         </h1>
 
         <p
-          className="text-white text-sm sm:text-base md:text-lg
-          leading-relaxed mt-3 max-w-[700px] mx-auto"
+          className="
+            text-white text-xs sm:text-base md:text-lg
+            leading-relaxed mt-2 sm:mt-3
+            max-w-[700px] mx-auto
+          "
         >
           Every plant is nurtured with care, hand-picked, and packed
           <br className="hidden sm:block" />
           to survive the journey - not just reach your doorstep.
         </p>
+
       </div>
 
-      {/* Cards Slider */}
-      <div className="relative w-full">
+      {/* CARDS SLIDER */}
+      <div
+        className="
+          w-full max-w-[1170px]
+          mx-auto
+          relative
+          px-8 sm:px-10 lg:px-0
+        "
+      >
 
-        {/* Left Arrow */}
+        {/* LEFT ARROW */}
         <button
-          onClick={() => scrollSlider("left")}
-          className="absolute left-3 sm:left-6 top-[38%]
-          -translate-y-1/2 z-20 w-10 h-10
-          rounded-full bg-[#07563D]/90 hover:bg-[#06452F]
-          text-white flex items-center justify-center
-          transition duration-300 shadow-lg
-          hover:scale-110 active:scale-95"
+          onClick={prevSlide}
+          disabled={currentIndex === 0}
+          className="
+            absolute
+            left-0 sm:left-1 lg:-left-12
+            top-1/2
+            -translate-y-1/2
+            z-10
+            bg-[#286344]
+            text-white
+            p-1.5 sm:p-3
+            rounded-full
+            shadow-lg
+            hover:bg-[#1F4D35]
+            disabled:opacity-40
+            disabled:cursor-not-allowed
+            transition
+          "
           aria-label="Previous cards"
         >
-          <ChevronLeft size={24} />
+          <ChevronLeft size={19} className="sm:w-7 sm:h-7" />
         </button>
 
-        {/* Right Arrow */}
+        {/* RIGHT ARROW */}
         <button
-          onClick={() => scrollSlider("right")}
-          className="absolute right-3 sm:right-6 top-[38%]
-          -translate-y-1/2 z-20 w-10 h-10
-          rounded-full bg-[#07563D]/90 hover:bg-[#06452F]
-          text-white flex items-center justify-center
-          transition duration-300 shadow-lg
-          hover:scale-110 active:scale-95"
+          onClick={nextSlide}
+          disabled={currentIndex === maxIndex}
+          className="
+            absolute
+            right-0 sm:right-1 lg:-right-12
+            top-1/2
+            -translate-y-1/2
+            z-10
+            bg-[#286344]
+            text-white
+            p-1.5 sm:p-3
+            rounded-full
+            shadow-lg
+            hover:bg-[#1F4D35]
+            disabled:opacity-40
+            disabled:cursor-not-allowed
+            transition
+          "
           aria-label="Next cards"
         >
-          <ChevronRight size={24} />
+          <ChevronRight size={19} className="sm:w-7 sm:h-7" />
         </button>
 
-        {/* Slider */}
-        <div
-          ref={sliderRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto
-          scroll-smooth px-12 sm:px-16 pb-4 pt-2"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none"
-          }}
-        >
-          {farmStories.map((item) => (
-            <div
-              key={item.id}
-              className="group flex-none w-[260px] sm:w-[280px] md:w-[300px]
-              rounded-[18px] overflow-hidden
-              bg-[#07563D]
-              border border-white/10
-              shadow-md
-              transition-all duration-500 ease-out
-              hover:-translate-y-3
-              hover:shadow-[0_20px_40px_rgba(0,0,0,0.30)]
-              hover:border-white/40
-              cursor-pointer"
-            >
+        {/* SLIDER VIEWPORT */}
+        <div className="w-full overflow-hidden">
 
-              {/* Card Image */}
+          {/* SLIDER TRACK */}
+          <div
+            className="flex transition-transform duration-500 ease-in-out"
+            style={{
+              width: trackWidth,
+              transform: `translateX(-${slidePosition}%)`
+            }}
+          >
+
+            {farmStories.map((item) => (
+
               <div
-                className="w-full h-[185px] sm:h-[200px]
-                md:h-[215px] overflow-hidden"
+                key={item.id}
+                className="shrink-0 min-w-0 p-1 sm:p-2 flex"
+                style={{
+                  flex: `0 0 ${100 / farmStories.length}%`
+                }}
               >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover
-                  transition-transform duration-700 ease-out
-                  group-hover:scale-110"
-                />
+
+                {/* CARD */}
+                <div
+                  className="
+                    group
+                    w-full h-full
+                    bg-[#07563D]
+                    rounded-xl sm:rounded-2xl
+                    overflow-hidden
+                    border border-white/10
+                    shadow-md
+                    flex flex-col
+                    transition-all duration-500
+                    hover:-translate-y-1 sm:hover:-translate-y-2
+                    hover:shadow-xl
+                    hover:border-white/40
+                  "
+                >
+
+                  {/* IMAGE */}
+                  <div
+                    className="
+                      w-full
+                      h-[110px]
+                      min-[380px]:h-[125px]
+                      sm:h-[190px]
+                      md:h-[200px]
+                      shrink-0
+                      overflow-hidden
+                    "
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="
+                        w-full h-full
+                        object-cover
+                        transition-transform duration-700
+                        group-hover:scale-110
+                      "
+                    />
+                  </div>
+
+                  {/* CONTENT */}
+                  <div
+                    className="
+                      w-full flex flex-col flex-1
+                      min-h-[115px] sm:min-h-[145px]
+                      px-2 py-2.5
+                      sm:px-4 sm:py-4
+                      text-center text-white
+                      transition-colors duration-500
+                      group-hover:bg-[#06452F]
+                    "
+                  >
+
+                    <h2
+                      className="
+                        text-[11px]
+                        min-[380px]:text-xs
+                        sm:text-lg md:text-xl
+                        font-bold font-serif
+                        leading-tight
+                        min-h-[28px]
+                        sm:min-h-[30px]
+                        mb-1 sm:mb-2
+                        line-clamp-2
+                      "
+                    >
+                      {item.title}
+                    </h2>
+
+                    <p
+                      className="
+                        text-[10px]
+                        min-[380px]:text-[11px]
+                        sm:text-sm
+                        leading-relaxed
+                        text-white/90
+                        line-clamp-3
+                      "
+                    >
+                      {item.description}
+                    </p>
+
+                  </div>
+
+                </div>
+
               </div>
 
-              {/* Card Content */}
-              <div
-                className="w-full min-h-[125px] px-4 py-4
-                text-center text-white
-                transition-colors duration-500
-                group-hover:bg-[#06452F]"
-              >
-                <h2
-                  className="text-lg md:text-xl
-                  font-bold font-serif mb-1
-                  transition-transform duration-500
-                  group-hover:-translate-y-1"
-                >
-                  {item.title}
-                </h2>
+            ))}
 
-                <p
-                  className="text-xs md:text-sm
-                  leading-relaxed text-white/90
-                  transition-colors duration-500
-                  group-hover:text-white"
-                >
-                  {item.description}
-                </p>
-              </div>
+          </div>
 
-            </div>
-          ))}
         </div>
+
       </div>
+
     </section>
   );
 }
